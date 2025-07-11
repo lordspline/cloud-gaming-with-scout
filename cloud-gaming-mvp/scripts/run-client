@@ -1,0 +1,22 @@
+#!/bin/bash
+
+echo "Starting Cloud Gaming Client..."
+echo "==============================="
+
+cd "$(dirname "$0")/.."
+
+# Check if node_modules exists
+if [[ ! -d "client/node_modules" ]]; then
+    echo "Node modules not found. Installing..."
+    cd client
+    npm install
+    cd ..
+fi
+
+echo "Starting development server..."
+echo "Client available at: http://localhost:5173"
+echo "Press Ctrl+C to stop"
+echo ""
+
+cd client
+npm run dev

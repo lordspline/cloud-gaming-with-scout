@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Gaming MVP</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>Cloud Gaming MVP</h1>
+            <div id="status">Disconnected</div>
+        </header>
+        
+        <main>
+            <div class="video-container">
+                <video id="gameVideo" autoplay muted playsinline>
+                    Your browser doesn't support video streaming.
+                </video>
+                <div class="video-overlay">
+                    <div class="controls">
+                        <button id="connectBtn">Connect</button>
+                        <button id="disconnectBtn" disabled>Disconnect</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <h3>Connection Info</h3>
+                <div id="connectionStats">
+                    <p>Status: <span id="connectionStatus">Not connected</span></p>
+                    <p>Latency: <span id="latency">N/A</span></p>
+                    <p>Quality: <span id="quality">N/A</span></p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Cloud Gaming MVP v0.1.0 - WebRTC Desktop Streaming</p>
+        </footer>
+    </div>
+    
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

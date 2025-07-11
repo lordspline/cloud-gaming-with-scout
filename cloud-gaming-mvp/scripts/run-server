@@ -1,0 +1,26 @@
+#!/bin/bash
+
+echo "Starting Cloud Gaming Server..."
+echo "=============================="
+
+cd "$(dirname "$0")/.."
+
+# Check if server binary exists
+if [[ ! -f "server/target/release/cloud-gaming-server" ]]; then
+    echo "Server binary not found. Building..."
+    cd server
+    cargo build --release
+    cd ..
+fi
+
+# Set environment variables
+export RUST_LOG=info
+export DISPLAY=${DISPLAY:-:0}
+
+echo "Starting server on port 8080..."
+echo "WebSocket signaling: ws://localhost:8080/ws"
+echo "Press Ctrl+C to stop"
+echo ""
+
+cd server
+cargo run --release

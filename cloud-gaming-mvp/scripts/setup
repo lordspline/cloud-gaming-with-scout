@@ -1,0 +1,71 @@
+#!/bin/bash
+
+echo "Cloud Gaming MVP - Setup Script"
+echo "==============================="
+
+# Check if running on Ubuntu/Debian
+if [[ ! -f /etc/debian_version ]]; then
+    echo "Warning: This script is designed for Ubuntu/Debian systems"
+    echo "You may need to adapt package installation commands for your system"
+fi
+
+# Update package list
+echo "Updating package list..."
+sudo apt-get update
+
+# Install system dependencies
+echo "Installing system dependencies..."
+sudo apt-get install -y \
+    build-essential \
+    pkg-config \
+    libavformat-dev \
+    libavcodec-dev \
+    libavutil-dev \
+    libavfilter-dev \
+    libavdevice-dev \
+    libswscale-dev \
+    libswresample-dev \
+    libasound2-dev \
+    libxrandr-dev \
+    libxi-dev \
+    libgl1-mesa-dev \
+    libudev-dev \
+    curl
+
+# Check if Rust is installed
+if ! command -v rustc &> /dev/null; then
+    echo "Installing Rust..."
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+    source ~/.cargo/env
+else
+    echo "Rust is already installed"
+fi
+
+# Check if Node.js is installed
+if ! command -v node &> /dev/null; then
+    echo "Installing Node.js..."
+    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+    sudo apt-get install -y nodejs
+else
+    echo "Node.js is already installed"
+fi
+
+# Setup server dependencies
+echo "Setting up server dependencies..."
+cd server
+cargo build --release
+cd ..
+
+# Setup client dependencies  
+echo "Setting up client dependencies..."
+cd client
+npm install
+cd ..
+
+echo ""
+echo "Setup complete!"
+echo ""
+echo "To run the system:"
+echo "1. Start the server: ./scripts/run-server"
+echo "2. Start the client: ./scripts/run-client"  
+echo "3. Open http://localhost:5173 in your browser"
