@@ -243,3 +243,9 @@ This project is a minimal viable product for educational and development purpose
 **Status**: Phase 1 Complete - Ready for Phase 2 Implementation  
 **Last Updated**: $(date)  
 **Version**: 0.1.0
+
+---
+
+## 🧪 Testing PR Attachment Feature
+
+This is a temporary addition to test the PR attachment functionality in Scout's message output system. This section will be removed after testing is complete.
